@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NEXT GO!</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NEXT GO!">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon_32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon_64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon_180.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<meta name="theme-color" content="#203387">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top"><span class="logo">GO!</span><b>NEXT GO!</b><small id="who"></small></header>
+  <main id="view"></main>
+  <nav class="tabs" id="tabs"></nav>
+</div>
+<!-- 不具合・要望を送る（go-bug.js・GO!シリーズ全体-003）：右下のボタン（タブの上）。受け口（GO!不具合の受け口・版1）→ 台帳＋Chatwork 454273028 -->
+<script>window.GO_BUG = {app: "NEXT GO!", endpoint: "https://script.google.com/macros/s/AKfycbw1TDOUuGxSHwiKi9Bbvq4BA8s0bTak8Jwet-YwKlyioVldj8i2L6kgLa84iPjKbpn0dg/exec", bottom: "calc(80px + env(safe-area-inset-bottom,0px))", right: "max(16px, calc((100vw - 480px) / 2 + 16px))",
+  screens: ["きょう", "ゴール", "チェック", "うごき", "マイ", "運営の入口", "同意の画面"]};</script>
+<script src="go-bug.js"></script>
+<!-- 利用規約と個人情報の扱い（go-privacy.js・2026-12-02 西田さんの答え）。同意の画面は app.js、ここは「読む」の画面だけ -->
+<script>window.GO_PRIVACY = {app: "NEXT GO!", ver: "2026-12-02", keys: ["nextgo-v3", "nextgo-v2"], when: "none",
+  onAgree: () => { const c = document.getElementById("c5"); if (c) { c.checked = true; c.dispatchEvent(new Event("change", {bubbles: true})); } }};</script>
+<script src="go-privacy.js"></script>
+<script src="goal-schema.js"></script>
+<script src="check-schema.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
